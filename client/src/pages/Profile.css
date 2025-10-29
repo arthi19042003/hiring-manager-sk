@@ -1,0 +1,240 @@
+/* client/src/pages/Profile.css */
+
+.profile-container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+  /* Removed background color, card provides background */
+}
+
+.profile-container h1 {
+  text-align: center; /* Center the main title */
+  margin-bottom: 30px;
+  color: #333;
+  font-size: 2rem; /* Larger title */
+}
+
+.profile-container h2 {
+  margin-bottom: 20px;
+  color: #444; /* Slightly softer color */
+  font-size: 1.4rem; /* Adjusted size */
+  border-bottom: 2px solid #eee; /* Add subtle separator */
+  padding-bottom: 8px;
+}
+
+.form-row {
+  display: grid;
+  /* Use minmax for better responsiveness */
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px; /* Increased gap */
+  margin-bottom: 15px; /* Add margin between rows */
+}
+
+/* General Form Group Styling */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px; /* Consistent margin */
+}
+
+.form-group label {
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.form-group input[type="text"],
+.form-group input[type="tel"],
+.form-group textarea {
+  padding: 12px 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="tel"]:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #6c5ce7; /* Highlight color from index.css */
+  box-shadow: 0 0 0 2px rgba(108, 92, 231, 0.2);
+}
+
+.form-group textarea {
+  resize: vertical; /* Allow vertical resize */
+  min-height: 80px; /* Minimum height for textarea */
+}
+
+
+/* Skills Section Specifics */
+.skills-input {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+  align-items: center; /* Align items vertically */
+}
+
+.skills-input input {
+  flex: 1; /* Allow input to grow */
+}
+
+.skills-input .btn-secondary { /* Style the Add Skill button */
+    padding: 10px 15px; /* Adjust padding if needed */
+    background-color: #6c757d;
+    color: white;
+    box-shadow: none; /* Remove shadow if desired */
+}
+.skills-input .btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px; /* Add margin above the list */
+}
+
+.skill-tag {
+  background-color: #6c5ce7; /* Match button color */
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem; /* Adjusted font size */
+  transition: background-color 0.2s ease;
+}
+
+.skill-tag:hover {
+    background-color: #5a4fe0; /* Darker shade on hover */
+}
+
+.skill-remove {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 18px; /* Adjusted size */
+  font-weight: bold; /* Make 'x' bolder */
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  margin-left: 4px; /* Add slight space */
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.skill-remove:hover {
+  opacity: 1;
+}
+
+/* Save Button Styling */
+.profile-save-btn { /* Use a specific class for the main save button */
+  margin-top: 30px; /* Increased margin */
+  width: auto; /* Don't force full width unless on small screens */
+  padding: 12px 25px; /* Larger padding */
+  display: block; /* Center it */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+/* Message Styling */
+.message {
+    padding: 10px 15px;
+    margin-top: 20px;
+    border-radius: 4px;
+    text-align: center;
+}
+.message.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+.message.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+
+/* Responsive Profile */
+@media (max-width: 768px) {
+  .profile-container {
+    max-width: 100%;
+    margin: 20px auto;
+    padding: 15px;
+  }
+
+  .profile-container h1 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+  }
+
+  .profile-container h2 {
+    font-size: 1.2rem;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr; /* Stack columns on smaller screens */
+    gap: 15px; /* Keep consistent gap */
+  }
+
+  .skills-input {
+    /* Stack input and button */
+    /* flex-direction: column; */ /* Removed this to keep them side-by-side if space allows */
+    gap: 10px;
+  }
+
+  .skills-input button {
+    /* Adjust width if needed, e.g., width: auto; */
+    padding: 10px 12px; /* Slightly smaller padding */
+  }
+
+  .profile-save-btn {
+     width: 100%; /* Full width on smaller screens */
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-container {
+    padding: 10px;
+  }
+
+  .profile-container h1 {
+    font-size: 1.5rem;
+  }
+
+  .profile-container h2 {
+    font-size: 1.1rem;
+  }
+
+  .form-group input[type="text"],
+  .form-group input[type="tel"],
+  .form-group textarea {
+      padding: 10px 12px;
+      font-size: 0.95rem;
+  }
+
+  .skill-tag {
+    font-size: 0.85rem;
+    padding: 5px 10px;
+  }
+
+  .skills-input {
+    flex-direction: column; /* Stack input and button */
+    align-items: stretch; /* Make items full width */
+  }
+
+  .skills-input button {
+      width: 100%; /* Ensure button takes full width when stacked */
+  }
+
+  .profile-save-btn {
+    margin-top: 20px;
+  }
+}
